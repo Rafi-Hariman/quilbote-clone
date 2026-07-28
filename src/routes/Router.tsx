@@ -11,19 +11,22 @@ const BlankLayout = Loadable(lazy(() => import('../layouts/blank/BlankLayout')))
 // Dashboard
 const Dashboard = Loadable(lazy(() => import('../views/dashboards/Dashboard')));
 
-// utilities
-const Typography = Loadable(lazy(() => import('../views/typography/Typography')));
-const Table = Loadable(lazy(() => import('../views/tables/Table')));
-const Form = Loadable(lazy(() => import('../views/forms/Form')));
-const Shadow = Loadable(lazy(() => import('../views/shadows/Shadow')));
+// AI-Rewrite Pro — Workspace
+const UnifiedCanvas = Loadable(lazy(() => import('../views/canvas/UnifiedCanvas')));
 
-// icons
-const Solar = Loadable(lazy(() => import('../views/icons/Solar')));
+// AI-Rewrite Pro — Core Tools
+const Paraphraser = Loadable(lazy(() => import('../views/paraphraser/Paraphraser')));
+const GrammarFlow = Loadable(lazy(() => import('../views/grammar/GrammarFlow')));
+const AIHumanizer = Loadable(lazy(() => import('../views/humanizer/AIHumanizer')));
+const Summarizer = Loadable(lazy(() => import('../views/summarizer/Summarizer')));
+
+// AI-Rewrite Pro — Storage & Config
+const MyDocuments = Loadable(lazy(() => import('../views/documents/MyDocuments')));
+const Settings = Loadable(lazy(() => import('../views/settings/Settings')));
 
 // authentication
 const Login = Loadable(lazy(() => import('../views/auth/login/Login')));
 const Register = Loadable(lazy(() => import('../views/auth/register/Register')));
-const SamplePage = Loadable(lazy(() => import('../views/sample-page/SamplePage')));
 const Error = Loadable(lazy(() => import('../views/auth/error/Error')));
 
 const Router = [
@@ -32,12 +35,13 @@ const Router = [
     element: <FullLayout />,
     children: [
       { path: '/', exact: true, element: <Dashboard /> },
-      { path: '/ui/typography', exact: true, element: <Typography /> },
-      { path: '/ui/table', exact: true, element: <Table /> },
-      { path: '/ui/form', exact: true, element: <Form /> },
-      { path: '/ui/shadow', exact: true, element: <Shadow /> },
-      { path: '/icons/solar', exact: true, element: <Solar /> },
-      { path: '/sample-page', exact: true, element: <SamplePage /> },
+      { path: '/canvas', exact: true, element: <UnifiedCanvas /> },
+      { path: '/paraphraser', exact: true, element: <Paraphraser /> },
+      { path: '/grammar-flow', exact: true, element: <GrammarFlow /> },
+      { path: '/humanizer', exact: true, element: <AIHumanizer /> },
+      { path: '/summarizer', exact: true, element: <Summarizer /> },
+      { path: '/documents', exact: true, element: <MyDocuments /> },
+      { path: '/settings', exact: true, element: <Settings /> },
       { path: '*', element: <Navigate to="/auth/404" /> },
     ],
   },

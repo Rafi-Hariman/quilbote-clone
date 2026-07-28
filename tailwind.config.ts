@@ -44,6 +44,19 @@ const config: Config = {
         center: true,
         padding: "20px",
       },
+      keyframes: {
+        ring: {
+          "0%, 100%": { transform: "rotate(0deg)" },
+          "15%": { transform: "rotate(14deg)" },
+          "30%": { transform: "rotate(-11deg)" },
+          "45%": { transform: "rotate(7deg)" },
+          "60%": { transform: "rotate(-4deg)" },
+          "75%": { transform: "rotate(2deg)" },
+        },
+      },
+      animation: {
+        ring: "ring 0.7s ease-in-out",
+      },
       letterSpacing: {
         tightest: "-.075em",
         tighter: "-.05em",

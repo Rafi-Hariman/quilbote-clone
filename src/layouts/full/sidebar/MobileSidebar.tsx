@@ -13,7 +13,7 @@ const MobileSidebar = () => {
     <>
       <div>
         <Sidebar
-          className="fixed menu-sidebar pt-0 bg-white dark:bg-darkgray transition-all"
+          className="menu-sidebar h-full w-full pt-0 bg-white dark:bg-darkgray"
           aria-label="Sidebar with multi-level dropdown example"
         >
           <div className="px-5 py-4 pb-7 flex items-center sidebarlogo">

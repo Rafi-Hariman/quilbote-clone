@@ -8,8 +8,9 @@ import { Link, useLocation } from "react-router";
 
 interface NavItemsProps {
   item: ChildItem;
+  collapsed?: boolean;
 }
-const NavItems: React.FC<NavItemsProps> = ({ item }) => {
+const NavItems: React.FC<NavItemsProps> = ({ item, collapsed }) => {
   const location = useLocation();
   const pathname = location.pathname;
 
@@ -18,15 +19,16 @@ const NavItems: React.FC<NavItemsProps> = ({ item }) => {
       <Sidebar.Item
         to={item.url}
         as={Link}
+        title={collapsed ? item.name : undefined}
         className={`${
           item.url == pathname
             ? "text-white bg-primary rounded-xl  hover:text-white hover:bg-primary dark:hover:text-white shadow-btnshdw active"
             : "text-link bg-transparent group/link "
-        } `}
+        } ${collapsed ? "justify-center" : ""}`}
       >
-        <span className="flex gap-3 align-center items-center">
+        <span className={`flex gap-3 align-center items-center ${collapsed ? "justify-center" : ""}`}>
           {item.icon ? (
-            <Icon icon={item.icon} className={`${item.color}`} height={18} />
+            <Icon icon={item.icon} strokeWidth={2} className={`${item.color ?? ""} transition-transform duration-200 hover:scale-110 active:scale-90`} height={18} />
           ) : (
             <span
               className={`${
@@ -36,12 +38,14 @@ const NavItems: React.FC<NavItemsProps> = ({ item }) => {
               } `}
             ></span>
           )}
-          <span
-            className={`max-w-36 overflow-hidden`}
-          >
-            {item.name}
-          </span>
-        </span> 
+          {!collapsed && (
+            <span
+              className={`max-w-36 overflow-hidden`}
+            >
+              {item.name}
+            </span>
+          )}
+        </span>
       </Sidebar.Item>
     </>
   );

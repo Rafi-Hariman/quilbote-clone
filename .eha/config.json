@@ -3,5 +3,6 @@
   "agent": "claude",
   "agents": [
     "claude"
-  ]
+  ],
+  "subagentRouting": false
 }

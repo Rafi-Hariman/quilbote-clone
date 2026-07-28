@@ -23,76 +23,65 @@ import { uniqueId } from "lodash";
 
 const SidebarContent: MenuItem[] = [
   {
-    heading: "HOME",
+    heading: "WORKSPACE",
     children: [
       {
-        name: "Dashboard",
-        icon: "solar:widget-add-line-duotone",
+        name: "Home",
+        icon: "solar:home-2-line-duotone",
         id: uniqueId(),
         url: "/",
       },
-    ],
-  },
-  {
-    heading: "UTILITIES",
-    children: [
       {
-        name: "Typography",
-        icon: "solar:text-circle-outline",
+        name: "Unified Canvas",
+        icon: "solar:widget-5-line-duotone",
         id: uniqueId(),
-        url: "/ui/typography",
-      },
-      {
-        name: "Table",
-        icon: "solar:bedside-table-3-linear",
-        id: uniqueId(),
-        url: "/ui/table",
-      },
-      {
-        name: "Form",
-        icon: "solar:password-minimalistic-outline",
-        id: uniqueId(),
-        url: "/ui/form",
-      },
-      {
-        name: "Shadow",
-        icon: "solar:airbuds-case-charge-outline",
-        id: uniqueId(),
-        url: "/ui/shadow",
+        url: "/canvas",
       },
     ],
   },
   {
-    heading: "AUTH",
+    heading: "CORE TOOLS",
     children: [
       {
-        name: "Login",
-        icon: "solar:login-2-linear",
+        name: "Paraphraser",
+        icon: "solar:refresh-circle-line-duotone",
         id: uniqueId(),
-        url: "/auth/login",
+        url: "/paraphraser",
       },
       {
-        name: "Register",
-        icon: "solar:shield-user-outline",
+        name: "Grammar & Flow",
+        icon: "solar:pen-2-line-duotone",
         id: uniqueId(),
-        url: "/auth/register",
+        url: "/grammar-flow",
+      },
+      {
+        name: "AI Humanizer",
+        icon: "solar:user-circle-line-duotone",
+        id: uniqueId(),
+        url: "/humanizer",
+      },
+      {
+        name: "Summarizer",
+        icon: "solar:document-text-line-duotone",
+        id: uniqueId(),
+        url: "/summarizer",
       },
     ],
   },
   {
-    heading: "EXTRA",
+    heading: "STORAGE & CONFIG",
     children: [
       {
-        name: "Icons",
-        icon: "solar:smile-circle-outline",
+        name: "My Documents",
+        icon: "solar:folder-2-line-duotone",
         id: uniqueId(),
-        url: "/icons/solar",
+        url: "/documents",
       },
       {
-        name: "Sample Page",
-        icon: "solar:notes-minimalistic-outline",
+        name: "Settings",
+        icon: "solar:settings-line-duotone",
         id: uniqueId(),
-        url: "/sample-page",
+        url: "/settings",
       },
     ],
   },

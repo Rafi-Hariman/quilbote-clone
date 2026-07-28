@@ -22,10 +22,14 @@
         ".claude/skills/eha-devops-ci-cd/SKILL.md",
         ".claude/skills/eha-observability/SKILL.md",
         ".claude/skills/eha-refactor/SKILL.md",
+        ".claude/agents/eha-security.md",
+        ".claude/agents/eha-tester.md",
+        ".claude/agents/eha-parity.md",
+        ".claude/agents/eha-researcher.md",
         ".claude/rules/eha-agent-rules.md"
       ],
-      "updatedAt": "2026-06-23T15:18:32.965Z",
-      "packageVersion": "1.0.17"
+      "updatedAt": "2026-06-24T07:26:15.170Z",
+      "packageVersion": "1.1.0"
     }
   ],
   "files": [
@@ -46,8 +50,12 @@
     ".claude/skills/eha-devops-ci-cd/SKILL.md",
     ".claude/skills/eha-observability/SKILL.md",
     ".claude/skills/eha-refactor/SKILL.md",
+    ".claude/agents/eha-security.md",
+    ".claude/agents/eha-tester.md",
+    ".claude/agents/eha-parity.md",
+    ".claude/agents/eha-researcher.md",
     ".claude/rules/eha-agent-rules.md"
   ],
-  "updatedAt": "2026-06-23T15:18:32.973Z",
-  "packageVersion": "1.0.17"
+  "updatedAt": "2026-06-24T07:26:15.183Z",
+  "packageVersion": "1.1.0"
 }

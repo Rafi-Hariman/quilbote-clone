@@ -1,12 +1,11 @@
 
 import { useState, useEffect } from "react";
-import {  Button, Navbar } from "flowbite-react";
+import {  Navbar } from "flowbite-react";
 import { Icon } from "@iconify/react";
 import Profile from "./Profile";
 import Notification from "./notification";
 import { Drawer } from "flowbite-react";
 import MobileSidebar from "../sidebar/MobileSidebar";
-import { Link } from "react-router";
 
 
 const Header = () => {
@@ -57,21 +56,45 @@ const Header = () => {
             </div>
 
             <div className="flex gap-4 items-center">
-              <Button as={Link} to="#" size={'sm'} color={"primary"} className="rounded-md py-1 px-3">
-                Download Free
-              </Button>
+              <div
+                aria-label="You have 10 out of 100 premium credits remaining"
+                className="bg-amber-50 text-amber-900 text-sm font-semibold px-4 py-2 rounded-xl border border-amber-200/60 hover:bg-amber-100 transition-colors flex items-center gap-1 cursor-pointer"
+              >
+                <Icon icon="solar:medal-ribbon-star-line-duotone" height={16} />
+                Premium Status 10 / 100 Credits
+              </div>
               <Profile />
             </div>
           </div>
         </Navbar>
       </header>
 
-      {/* Mobile Sidebar */}
-      <Drawer open={isOpen} onClose={handleClose} className="w-130">
+      {/* Mobile Sidebar — smooth slide (300ms eased) + fade backdrop */}
+      <Drawer
+        open={isOpen}
+        onClose={handleClose}
+        backdrop={false}
+        className="w-130"
+        theme={{
+          root: {
+            base: "fixed z-40 overflow-y-auto bg-white transition-transform duration-300 ease-in-out dark:bg-gray-800",
+          },
+        }}
+      >
         <Drawer.Items>
           <MobileSidebar />
         </Drawer.Items>
       </Drawer>
+
+      {/* Custom fade backdrop — always mounted so it fades (Flowbite's default
+          backdrop pops in/out because it is conditionally rendered). */}
+      <div
+        onClick={handleClose}
+        aria-hidden="true"
+        className={`fixed inset-0 z-30 bg-gray-900/50 transition-opacity duration-300 ease-in-out ${
+          isOpen ? "opacity-100" : "opacity-0 pointer-events-none"
+        }`}
+      />
     </>
   );
 };
